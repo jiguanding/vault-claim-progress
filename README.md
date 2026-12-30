@@ -1,0 +1,69 @@
+# Can a vault tell who already claimed?
+
+A second operator is ready to claim 30 for C. The instruction is valid only if nobody has claimed for C since the operator last checked. Both C and D now have 30 claimable and nothing pending. The receiver has been paid once. Which controller's balance paid for it?
+
+In this [ERC-7540](https://eips.ethereum.org/EIPS/eip-7540) experiment, **two histories lead to the same state root and different receipts**. Reading the latest balances cannot answer that question. A receipt can. The distinction matters when a contract has only current state and must decide in the same execution whether to proceed.
+
+[Anvil blocks](results/anvil.json) · [EthereumJS traces](results/ethereumjs.json) · [Twenty checks](test/progress.test.mjs) · [Costs and alternatives](DESIGN.md) · [CI](https://github.com/jiguanding/vault-claim-progress/actions/workflows/replay.yml)
+
+## Same state, different payments
+
+The [baseline](fixtures/Study.sol) inherits the OpenZeppelin [admin deposit](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/contracts/token/ERC20/extensions/ERC7540AdminDeposit.sol) and [admin redemption](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/contracts/token/ERC20/extensions/ERC7540AdminRedeem.sol) strategies through their test mock. The driver exposes fulfillment. It does not edit the upstream sources. Both strategies use request ID zero, so all requests for a controller in a flow share one position.
+
+Start with 30 input units each for C and D, payable at 20 output units per 30. A common owner F funds both. O can claim for either controller. Each branch contains three transactions in a single local block.
+
+| Step | Left | Right |
+| --- | --- | --- |
+| O claims to the same receiver R | 30 from C | 30 from D |
+| F submits another request | 30 for C | 30 for D |
+| The driver fulfills that request | 30 for C, paying 20 on claim | 30 for D, paying 20 on claim |
+| Claimable at the end, C and D | 30 and 30 | 30 and 30 |
+| Pending at the end, C and D | 0 and 0 | 0 and 0 |
+| Increase in R's balance | 20 | 20 |
+| May a second operator proceed if C must be untouched? | No | Yes |
+
+On deposit the input is assets and the output is shares. On redemption those units reverse. The baseline allows a fresh 30-unit claim for C in both histories. Each settlement is valid. No signed transaction was replayed.
+
+[The block driver](blocks.mjs) compares sibling blocks with the same parent, timestamp, base fee and gas use. Their transactions and receipt roots differ. Their state roots agree. This is ordinary convergence to the same state. Historical records remain distinct. [An experimental subclass](fixtures/Study.sol#L37-L51) also stores consumed input by controller and flow. With that one change, the two state roots differ. A reader checking C's previous total of zero before an ordinary claim now distinguishes the histories.
+
+## Same epoch, different ordinary limits
+
+A separate [queue experiment](lib/scenarios.mjs#L139) uses the [manual epoch mock](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/contracts/mocks/token/ERC7540EpochMock.sol). C has 100 pending in A. C and D each have 10 in B. Fulfill B first at one for one.
+
+| Observation | C | D |
+| --- | ---: | ---: |
+| Claimable at B | 10 | 10 |
+| Ordinary input limit | 0 | 10 |
+| Ordinary claim for 10 | Reverts | Succeeds |
+
+After D claims, C still has 10 at B. Fulfill A. C's ordinary limit rises to 110. An ordinary claim for 30 leaves 70 at A and 10 at B. The next claim for 75 takes 70 and 5, with one settlement event. This holds for both flows in the pinned fixture.
+
+The [documented queue rule](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/docs/modules/ROOT/pages/erc7540.adoc#L343-L349) explains the result. A balance for one ID, the current limit on an ordinary call and the right to choose an ID are three different facts. [The separate selection proposal](https://github.com/ethereum/ERCs/pull/2456) addresses only the last one. The queue fixture does not implement that proposal.
+
+## Reproduce
+
+Use Git and Node.js 24. Run in a clean checkout of this repository. The compiler reads Solidity sources with `git show` from one pinned commit. It never runs the upstream build. If the commit is already present in a local clone, set `OZ_REPO` to its path and skip the first two commands.
+
+```sh
+git init -q oz
+git -C oz fetch --depth=1 https://github.com/OpenZeppelin/openzeppelin-contracts.git b7be722c5d5f006966283276e445f049a172973e
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+node report.mjs > /tmp/claim-progress-vm.json
+diff -u results/ethereumjs.json /tmp/claim-progress-vm.json
+```
+
+For the sibling blocks, install Anvil 1.7.1 or point `ANVIL` at the binary. The driver starts a fresh loopback-only node with local development accounts and shuts it down. There is no RPC endpoint to configure.
+
+```sh
+node blocks.mjs > /tmp/claim-progress-blocks.json
+diff -u results/anvil.json /tmp/claim-progress-blocks.json
+```
+
+The runs use solc-js 0.8.39, optimizer 200, Osaka. The pinned dependency produces a warning about the future keyword `at` in `DoubleEndedQueue.sol`. Changes in compiler inputs or node defaults may change hashes. Compare the equalities within each pair. EthereumJS executes messages directly and Anvil mines blocks, so their absolute roots are not comparable.
+
+## Scope
+
+Independent local research by Guanding Ji (Oovix Inc.). This is a reproducible example, with no claim of a defect, deployment, external reproduction or endorsement. Treat the unrestricted fixtures as test code only. No progress extension has been submitted for an ERC number. See [the open design question](DESIGN.md#when-would-this-be-worth-standardizing).
+
+[Apache-2.0](LICENSE) · [Source and dependency notices](NOTICE)

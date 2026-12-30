@@ -1,0 +1,172 @@
+{
+  "upstream": "b7be722c5d5f006966283276e445f049a172973e",
+  "client": "anvil/v1.7.1",
+  "deposit": {
+    "Aggregate": {
+      "subsequentGas": 56544,
+      "nextFee": "0x102dbdae",
+      "parentHash": "0xaf36e03472ff4411763443c518f2933b26a68bedf97a03239c4be23eecebda0b",
+      "parentStateRoot": "0xfe0236688b443069650c9c08c0da1e75a02a2954d5c2b99d9690a9f11688ccd5",
+      "left": {
+        "hash": "0xe457dc4a78bf4438440c699ef873fe38aaecb2411832dc722622bf94e220332b",
+        "stateRoot": "0x0568a8c4ab47a74480a735180cbd389825c4ad279eb14b83a984550bc3c3f263",
+        "receiptsRoot": "0x6b64032b16d0ff3e800b86502926f41ad91fca79f6df422c3cc3536436d28c7f",
+        "transactionsRoot": "0xd182b3c5685d778ee064bf8bfd31320131c24b5003ea5c7d8b24c050bbbcef67",
+        "gas": [
+          90744,
+          74228,
+          80062
+        ],
+        "settlement": [
+          "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "30",
+          "20"
+        ]
+      },
+      "right": {
+        "hash": "0x8b676a5cf807265e46b0bd4b369b3a3344f3181e898829f0c51da25d009c6d7c",
+        "stateRoot": "0x0568a8c4ab47a74480a735180cbd389825c4ad279eb14b83a984550bc3c3f263",
+        "receiptsRoot": "0xbbdbf39613026d67459d8fda3f3751e6eee7a4221b937e60c334dce7f1e8890c",
+        "transactionsRoot": "0x0a7cd6466ce0bb1c8f000869ee8391b8da64b4537e62b7bfcf1e7ac0c1581a39",
+        "gas": [
+          90744,
+          74228,
+          80062
+        ],
+        "settlement": [
+          "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "30",
+          "20"
+        ]
+      }
+    },
+    "Measured": {
+      "subsequentGas": 61780,
+      "nextFee": "0x35fa913",
+      "parentHash": "0x448d4f9f7c1f4db29db9a64c2894ee6e0fd33f7e4c0fe4626aab109fb2c800f8",
+      "parentStateRoot": "0xe6dfed1d3342dbd494ee2e037649578e182217881571d36e6d182a43e0b3a84e",
+      "left": {
+        "hash": "0xcf3d0c89d44128a9d72466ce46b1cd4f3bf12d65d985c243bccc20aa1616da87",
+        "stateRoot": "0xd157ca5090f4128aea6f6241cc6dabf524a10067907a896979e437b3d5601b80",
+        "receiptsRoot": "0x16eebcfd191c300f9a4f37d24ea6c91835b5620f02f0ea7e60013ce5d7a4778e",
+        "transactionsRoot": "0x5ff0bd73e4335011e295ed57d422067f0f55f171bc00977c5f620761aee84c3d",
+        "gas": [
+          113080,
+          74250,
+          80051
+        ],
+        "settlement": [
+          "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "30",
+          "20"
+        ]
+      },
+      "right": {
+        "hash": "0xef6c12a77d72eac0d64815b8baf0e2a1f01c2051da1c3aead09e7b1cd44af77c",
+        "stateRoot": "0xd1f500cd059ef2fc7645704412cc01ac1ed339e4016743f9c04ae14c9cc8081b",
+        "receiptsRoot": "0xf2311a3325fde590948475e14e7443c331cf97094b5484902b3758b386400bf5",
+        "transactionsRoot": "0x967f38ec9e0381507813d8ee358b207d28e697ca6ca4a2a7ef2af1d5623cc923",
+        "gas": [
+          113080,
+          74250,
+          80051
+        ],
+        "settlement": [
+          "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "30",
+          "20"
+        ]
+      }
+    }
+  },
+  "redeem": {
+    "Aggregate": {
+      "subsequentGas": 60251,
+      "nextFee": "0x78f1d6",
+      "parentHash": "0xcf357dd30aee0be9d82037c88b946f63bd5bcc0e9e7263754c770d8dfa15746d",
+      "parentStateRoot": "0x9aad32ec55aff82bea75a5de3db6fa960e3479fcdf6f4c3b48b9e8c44fe9e2df",
+      "left": {
+        "hash": "0xdf0e2e28e82b52a844267ec80a60d71d3b4ac6e77dd238c8b6befd697f92840a",
+        "stateRoot": "0x05593e857c2250a922cf370f2325e8ab8ebef153d607c16fd5307c1885f06c1b",
+        "receiptsRoot": "0xe2c9d395ff2e9b7476200142219fee2b39f8ad21405ad78f9dcb1cbaad90cfa6",
+        "transactionsRoot": "0x93fbb2054b006fcd53969a911732f17b19ac565366a376e0feac09a386c9fe32",
+        "gas": [
+          77351,
+          65014,
+          90039
+        ],
+        "settlement": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "20",
+          "30"
+        ]
+      },
+      "right": {
+        "hash": "0x3aaf4dd7d2e57442a761595321e34433a6e8bde991e30f16125cdce7418a31e5",
+        "stateRoot": "0x05593e857c2250a922cf370f2325e8ab8ebef153d607c16fd5307c1885f06c1b",
+        "receiptsRoot": "0x2c8194925491341c91b18e9229b80a488f7a598eb8751999cc974daa0e3b0230",
+        "transactionsRoot": "0x2e09e29b4e0e929aa31fdb4d31b0fe355335724a7edc703915e9372a0095d7c1",
+        "gas": [
+          77351,
+          65014,
+          90039
+        ],
+        "settlement": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "20",
+          "30"
+        ]
+      }
+    },
+    "Measured": {
+      "subsequentGas": 65492,
+      "nextFee": "0x10f169",
+      "parentHash": "0x29f495e46f2865704113cb63be847369a4ff49f1d92d99a6ca2c8dc88ae3e5b2",
+      "parentStateRoot": "0x78e5416d3928799d27cb163442d293d61470909ffe2c2e27544c6b118b7239cf",
+      "left": {
+        "hash": "0x8be366b2d8c0f0ecea7f62bd4f3965719f3191f1f4cdeedd900df4e5a20bb581",
+        "stateRoot": "0xa76ea23c69a62c270647b0eb2bd20b13aa81cfda5022da32180fab9b7edc1241",
+        "receiptsRoot": "0x93e7933ae52063cb158f32fd83fd2fdaf935ead259d706036f231b61b7f53a7b",
+        "transactionsRoot": "0xe4f85e5d4b0cfee15659cc5c9373854ce63a2bf698ac9d6547f9bad61b8982c7",
+        "gas": [
+          99692,
+          65036,
+          90039
+        ],
+        "settlement": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "20",
+          "30"
+        ]
+      },
+      "right": {
+        "hash": "0xd5394328d53a41128a7cb86e4e0804d72214f95b04214fef18799b335f38ddf1",
+        "stateRoot": "0xea0cbc4f11340b3a1d6394e51459fc4caf14724c76193de6add8df6c83c493c8",
+        "receiptsRoot": "0x33f5a7541e79caa7c655684772733cfde796383c6fcc797e5f62e6e8265f8b83",
+        "transactionsRoot": "0x35ce57f39aceee10d44576ff83f912551c85400cfb1ad8e224c0e06b945a43f8",
+        "gas": [
+          99692,
+          65036,
+          90039
+        ],
+        "settlement": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+          "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "20",
+          "30"
+        ]
+      }
+    }
+  }
+}

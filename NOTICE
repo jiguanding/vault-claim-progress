@@ -1,0 +1,11 @@
+Vault claim progress
+Guanding Ji, Oovix Inc.
+
+This independent study uses local VM and Anvil driver code adapted from
+https://github.com/jiguanding/vault-request-claims/tree/167048a73d5836eaeab06f3057c8d68212af8007
+(CC0-1.0). The adaptations use separate Solidity fixtures, an Osaka EVM,
+and paired histories with controlled block inputs.
+
+OpenZeppelin Contracts is fetched separately from commit
+b7be722c5d5f006966283276e445f049a172973e and retains its MIT license.
+No third-party Solidity source or compiled contract is distributed here.

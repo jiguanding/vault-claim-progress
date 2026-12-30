@@ -1,0 +1,35 @@
+name: Reproduce claim histories
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: OpenZeppelin/openzeppelin-contracts
+          ref: b7be722c5d5f006966283276e445f049a172973e
+          path: oz
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Match the recorded EthereumJS histories
+        run: |
+          node report.mjs > "$RUNNER_TEMP/vm.json"
+          diff -u results/ethereumjs.json "$RUNNER_TEMP/vm.json"
+      - name: Reproduce same-parent blocks on a local Anvil node
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @foundry-rs/anvil-linux-amd64@1.7.1
+          ANVIL="$RUNNER_TEMP/tools/node_modules/.bin/anvil" node blocks.mjs > "$RUNNER_TEMP/blocks.json"
+          diff -u results/anvil.json "$RUNNER_TEMP/blocks.json"
