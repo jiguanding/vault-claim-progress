@@ -28,8 +28,14 @@ jobs:
         run: |
           node report.mjs > "$RUNNER_TEMP/vm.json"
           diff -u results/ethereumjs.json "$RUNNER_TEMP/vm.json"
+      - name: Compare the two checkpoint implementations
+        run: |
+          node checkpoints.mjs > "$RUNNER_TEMP/checkpoints.json"
+          diff -u results/checkpoints.json "$RUNNER_TEMP/checkpoints.json"
       - name: Reproduce same-parent blocks on a local Anvil node
         run: |
           npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @foundry-rs/anvil-linux-amd64@1.7.1
           ANVIL="$RUNNER_TEMP/tools/node_modules/.bin/anvil" node blocks.mjs > "$RUNNER_TEMP/blocks.json"
           diff -u results/anvil.json "$RUNNER_TEMP/blocks.json"
+          ANVIL="$RUNNER_TEMP/tools/node_modules/.bin/anvil" node blocks.mjs --checkpoints > "$RUNNER_TEMP/extra.json"
+          diff -u results/checkpoint-blocks.json "$RUNNER_TEMP/extra.json"

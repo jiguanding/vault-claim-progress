@@ -6,6 +6,14 @@ In this [ERC-7540](https://eips.ethereum.org/EIPS/eip-7540) experiment, **two hi
 
 [Anvil blocks](results/anvil.json) · [EthereumJS traces](results/ethereumjs.json) · [Tests](test/) · [Costs and alternatives](DESIGN.md) · [CI](https://github.com/jiguanding/vault-claim-progress/actions/workflows/replay.yml)
 
+## Should the second operator stop?
+
+A one-use job already handles a repeat submission by another relayer. It still pays after a *different* authorized claim and refill. If the controller wants to stop in that case, a [claim checkpoint](CHECKPOINT.md) gives the job one value to compare before settlement.
+
+A counter of consumed input alone misses a payment. Start with one input for two output units. Mint or withdraw one twice. The second call delivers the last output unit with no further input debit. [Two implementations and a control](EVIDENCE.md) show the result in both flows, including the cost of recording progress at claim time or deriving it from fulfillment credits.
+
+[Working paper](CHECKPOINT.md) · [Source comparisons and measured costs](EVIDENCE.md) · [Checkpoint traces](results/checkpoints.json) · [Sibling blocks](results/checkpoint-blocks.json) · [Implementer question](https://github.com/jiguanding/vault-claim-progress/issues/1)
+
 ## Same state, different payments
 
 The [baseline](fixtures/Study.sol) inherits the OpenZeppelin [admin deposit](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/contracts/token/ERC20/extensions/ERC7540AdminDeposit.sol) and [admin redemption](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/contracts/token/ERC20/extensions/ERC7540AdminRedeem.sol) strategies through their test mock. The driver exposes fulfillment. It does not edit the upstream sources. Both strategies use request ID zero, so all requests for a controller in a flow share one position.
@@ -70,6 +78,8 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm test
 node report.mjs > /tmp/claim-progress-vm.json
 diff -u results/ethereumjs.json /tmp/claim-progress-vm.json
+node checkpoints.mjs > /tmp/claim-checkpoints.json
+diff -u results/checkpoints.json /tmp/claim-checkpoints.json
 ```
 
 For the sibling blocks, install Anvil 1.7.1 or point `ANVIL` at the binary. The driver starts a fresh loopback-only node with local development accounts and shuts it down. There is no RPC endpoint to configure.
@@ -77,6 +87,8 @@ For the sibling blocks, install Anvil 1.7.1 or point `ANVIL` at the binary. The 
 ```sh
 node blocks.mjs > /tmp/claim-progress-blocks.json
 diff -u results/anvil.json /tmp/claim-progress-blocks.json
+node blocks.mjs --checkpoints > /tmp/claim-checkpoint-blocks.json
+diff -u results/checkpoint-blocks.json /tmp/claim-checkpoint-blocks.json
 ```
 
 The runs use solc-js 0.8.39, optimizer 200, Osaka. The pinned dependency produces a warning about the future keyword `at` in `DoubleEndedQueue.sol`. Changes in compiler inputs or node defaults may change hashes. Compare the equalities within each pair. EthereumJS executes messages directly and Anvil mines blocks, so their absolute roots are not comparable.

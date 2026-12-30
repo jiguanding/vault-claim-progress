@@ -116,6 +116,7 @@ try {
       },
     }
   }
+  const extra = process.argv.includes('--checkpoints')
   async function experiment(f, kind) {
     const asset = await deploy('Asset')
     const v = await deploy(kind, [asset.at])
@@ -131,6 +132,10 @@ try {
       await v.tx(f.open, [30, who, F])
       await v.tx('release', [f.dep, who, 30, 20])
     }
+    const checkpoints = async () => [
+      await v.read('claimCheckpoint', [C, f.dep]), await v.read('claimCheckpoint', [D, f.dep]),
+    ]
+    const initial = extra ? await checkpoints() : null
     // Keep different transactions inside a single block on each branch. In
     // particular, the parent hash stored under EIP-2935 is then the same.
     await rpc('evm_setAutomine', [false])
@@ -169,7 +174,10 @@ try {
         assert.equal(await v.read(f.wait, [0, c]), 0n)
         if (kind === 'Measured') assert.equal(await v.read('consumed', [f.dep, c]), c === who ? 30n : 0n)
       }
+      const observed = extra ? await checkpoints() : null
+      if (extra) assert.deepEqual(observed.map((x, i) => x !== initial[i]), [who === C, who === D])
       return {
+        ...(extra ? { initial, observed } : {}),
         hash: h.hash, stateRoot: h.stateRoot, receiptsRoot: h.receiptsRoot,
         transactionsRoot: h.transactionsRoot, gas: receipts.map((x) => Number(x.gasUsed)),
         settlement: [...logs[0].args],
@@ -188,12 +196,17 @@ try {
     const followUp = await v.tx(f.take, [30, R, D], O)
     assert.equal(await v.read(f.ready, [0, D]), 0n)
     if (kind === 'Measured') assert.equal(await v.read('consumed', [f.dep, D]), 60n)
+    if (extra) {
+      const next = await checkpoints()
+      assert.equal(next[0], initial[0])
+      assert.equal(new Set([initial[1], right.observed[1], next[1]]).size, 3)
+    }
     return { subsequentGas: Number(followUp.gasUsed), nextFee, parentHash: parent.hash, parentStateRoot: parent.stateRoot, left, right }
   }
   const evidence = { upstream, client: await rpc('web3_clientVersion') }
   for (const f of flows) {
     evidence[f.label] = {}
-    for (const kind of ['Aggregate', 'Measured']) evidence[f.label][kind] = await experiment(f, kind)
+    for (const kind of (extra ? ['Serial', 'Inferred'] : ['Aggregate', 'Measured'])) evidence[f.label][kind] = await experiment(f, kind)
   }
   process.stdout.write(json(evidence))
 } finally {

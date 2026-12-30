@@ -1,5 +1,7 @@
 # What should a second operator be able to observe?
 
+This earlier experiment measures input alone. [The follow-up](EVIDENCE.md#the-last-output-unit) shows why that misses a final output payment and compares two ways to cover both sides.
+
 The proposed condition for this study is narrow. Before executing a fresh instruction for C, abort if **any positive claim input** has been consumed from C's position since the observation. A different rule, “do not execute this particular instruction twice”, needs an instruction identifier. A different legitimate claim can invalidate our condition without executing that instruction.
 
 ## Why the two histories matter

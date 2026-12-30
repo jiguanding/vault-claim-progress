@@ -1,0 +1,343 @@
+{
+  "selector": "0x7092051e",
+  "deposit": {
+    "inputOnly": [
+      {
+        "input": "1",
+        "output": "1",
+        "changed": true
+      },
+      {
+        "input": "0",
+        "output": "1",
+        "changed": false
+      }
+    ],
+    "oneUseAfterAnotherPayment": {
+      "left": "30",
+      "first": "paid",
+      "second": "AlreadyDone",
+      "done": true
+    },
+    "gas": {
+      "Aggregate": [
+        {
+          "request": "86488",
+          "fulfill": "97210",
+          "read": null,
+          "claim": "78404"
+        },
+        {
+          "request": "69388",
+          "fulfill": "97210",
+          "read": null,
+          "claim": "44204"
+        }
+      ],
+      "Serial": [
+        {
+          "request": "86401",
+          "fulfill": "97221",
+          "read": "2807",
+          "claim": "100747"
+        },
+        {
+          "request": "69301",
+          "fulfill": "97221",
+          "read": "2807",
+          "claim": "49447"
+        }
+      ],
+      "Inferred": [
+        {
+          "request": "86401",
+          "fulfill": "120659",
+          "read": "7697",
+          "claim": "78316"
+        },
+        {
+          "request": "69301",
+          "fulfill": "103559",
+          "read": "7697",
+          "claim": "44116"
+        }
+      ]
+    },
+    "Serial": {
+      "checkpoints": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "0x0000000000000000000000000000000000000000000000000000000000000002"
+      ],
+      "exactOutput": [
+        {
+          "input": "1",
+          "output": "1",
+          "changed": true
+        },
+        {
+          "input": "0",
+          "output": "1",
+          "changed": true
+        }
+      ],
+      "exactInput": [
+        {
+          "input": "1",
+          "output": "0",
+          "changed": true
+        },
+        {
+          "input": "1",
+          "output": "1",
+          "changed": true
+        }
+      ],
+      "nested": {
+        "revertedPair": "unchanged",
+        "paidAndReopened": "changed",
+        "afterRefill": "Changed"
+      },
+      "self": {
+        "left": "30",
+        "first": "Changed",
+        "done": false
+      },
+      "peer": {
+        "left": "30",
+        "first": "paid",
+        "second": "AlreadyDone",
+        "done": true
+      },
+      "fundOnly": {
+        "left": "60",
+        "first": "paid",
+        "second": "AlreadyDone",
+        "done": true
+      }
+    },
+    "Inferred": {
+      "checkpoints": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000500000000000000000000000000000003",
+        "0x0000000000000000000000000000001e00000000000000000000000000000014"
+      ],
+      "exactOutput": [
+        {
+          "input": "1",
+          "output": "1",
+          "changed": true
+        },
+        {
+          "input": "0",
+          "output": "1",
+          "changed": true
+        }
+      ],
+      "exactInput": [
+        {
+          "input": "1",
+          "output": "0",
+          "changed": true
+        },
+        {
+          "input": "1",
+          "output": "1",
+          "changed": true
+        }
+      ],
+      "nested": {
+        "revertedPair": "unchanged",
+        "paidAndReopened": "changed",
+        "afterRefill": "Changed"
+      },
+      "self": {
+        "left": "30",
+        "first": "Changed",
+        "done": false
+      },
+      "peer": {
+        "left": "30",
+        "first": "paid",
+        "second": "AlreadyDone",
+        "done": true
+      },
+      "fundOnly": {
+        "left": "60",
+        "first": "paid",
+        "second": "AlreadyDone",
+        "done": true
+      }
+    }
+  },
+  "redeem": {
+    "inputOnly": [
+      {
+        "input": "1",
+        "output": "1",
+        "changed": true
+      },
+      {
+        "input": "0",
+        "output": "1",
+        "changed": false
+      }
+    ],
+    "oneUseAfterAnotherPayment": {
+      "left": "30",
+      "first": "paid",
+      "second": "AlreadyDone",
+      "done": true
+    },
+    "gas": {
+      "Aggregate": [
+        {
+          "request": "60174",
+          "fulfill": "107199",
+          "read": null,
+          "claim": "65011"
+        },
+        {
+          "request": "60174",
+          "fulfill": "107199",
+          "read": null,
+          "claim": "47911"
+        }
+      ],
+      "Serial": [
+        {
+          "request": "60218",
+          "fulfill": "107221",
+          "read": "2807",
+          "claim": "87447"
+        },
+        {
+          "request": "60218",
+          "fulfill": "107221",
+          "read": "2807",
+          "claim": "53247"
+        }
+      ],
+      "Inferred": [
+        {
+          "request": "60218",
+          "fulfill": "130647",
+          "read": "7719",
+          "claim": "65011"
+        },
+        {
+          "request": "60218",
+          "fulfill": "113547",
+          "read": "7719",
+          "claim": "47911"
+        }
+      ]
+    },
+    "Serial": {
+      "checkpoints": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "0x0000000000000000000000000000000000000000000000000000000000000002"
+      ],
+      "exactOutput": [
+        {
+          "input": "1",
+          "output": "1",
+          "changed": true
+        },
+        {
+          "input": "0",
+          "output": "1",
+          "changed": true
+        }
+      ],
+      "exactInput": [
+        {
+          "input": "1",
+          "output": "0",
+          "changed": true
+        },
+        {
+          "input": "1",
+          "output": "1",
+          "changed": true
+        }
+      ],
+      "nested": {
+        "revertedPair": "unchanged",
+        "paidAndReopened": "changed",
+        "afterRefill": "Changed"
+      },
+      "self": {
+        "left": "30",
+        "first": "Changed",
+        "done": false
+      },
+      "peer": {
+        "left": "30",
+        "first": "paid",
+        "second": "AlreadyDone",
+        "done": true
+      },
+      "fundOnly": {
+        "left": "60",
+        "first": "paid",
+        "second": "AlreadyDone",
+        "done": true
+      }
+    },
+    "Inferred": {
+      "checkpoints": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000500000000000000000000000000000003",
+        "0x0000000000000000000000000000001e00000000000000000000000000000014"
+      ],
+      "exactOutput": [
+        {
+          "input": "1",
+          "output": "1",
+          "changed": true
+        },
+        {
+          "input": "0",
+          "output": "1",
+          "changed": true
+        }
+      ],
+      "exactInput": [
+        {
+          "input": "1",
+          "output": "0",
+          "changed": true
+        },
+        {
+          "input": "1",
+          "output": "1",
+          "changed": true
+        }
+      ],
+      "nested": {
+        "revertedPair": "unchanged",
+        "paidAndReopened": "changed",
+        "afterRefill": "Changed"
+      },
+      "self": {
+        "left": "30",
+        "first": "Changed",
+        "done": false
+      },
+      "peer": {
+        "left": "30",
+        "first": "paid",
+        "second": "AlreadyDone",
+        "done": true
+      },
+      "fundOnly": {
+        "left": "60",
+        "first": "paid",
+        "second": "AlreadyDone",
+        "done": true
+      }
+    }
+  }
+}
