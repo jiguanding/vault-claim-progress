@@ -4,7 +4,7 @@ A second operator is ready to claim 30 for C. The instruction is valid only if n
 
 In this [ERC-7540](https://eips.ethereum.org/EIPS/eip-7540) experiment, **two histories lead to the same state root and different receipts**. Reading the latest balances cannot answer that question. A receipt can. The distinction matters when a contract has only current state and must decide in the same execution whether to proceed.
 
-[Anvil blocks](results/anvil.json) · [EthereumJS traces](results/ethereumjs.json) · [Twenty checks](test/progress.test.mjs) · [Costs and alternatives](DESIGN.md) · [CI](https://github.com/jiguanding/vault-claim-progress/actions/workflows/replay.yml)
+[Anvil blocks](results/anvil.json) · [EthereumJS traces](results/ethereumjs.json) · [Tests](test/) · [Costs and alternatives](DESIGN.md) · [CI](https://github.com/jiguanding/vault-claim-progress/actions/workflows/replay.yml)
 
 ## Same state, different payments
 
@@ -39,6 +39,10 @@ A separate [queue experiment](lib/scenarios.mjs#L139) uses the [manual epoch moc
 After D claims, C still has 10 at B. Fulfill A. C's ordinary limit rises to 110. An ordinary claim for 30 leaves 70 at A and 10 at B. The next claim for 75 takes 70 and 5, with one settlement event. This holds for both flows in the pinned fixture.
 
 The [documented queue rule](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/docs/modules/ROOT/pages/erc7540.adoc#L343-L349) explains the result. A balance for one ID, the current limit on an ordinary call and the right to choose an ID are three different facts. [The separate selection proposal](https://github.com/ethereum/ERCs/pull/2456) addresses only the last one. The queue fixture does not implement that proposal.
+
+## Can the caller use the existing getters?
+
+**Yes, for a fixed pool of input.** If fulfillment only moves input from pending to claimable, the decrease in their sum measures claims. Another request can conceal a claim by restoring that sum. [Ten comparisons](test/balances.test.mjs) exercise a [reader with no stored counter](fixtures/BalanceReader.sol) in deposits and redemptions. The [derivation and limits](DESIGN.md#when-two-existing-reads-suffice) explain when this works.
 
 ## Reproduce
 
