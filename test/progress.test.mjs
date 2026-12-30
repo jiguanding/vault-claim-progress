@@ -2,6 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { C, D, F, O, P, R } from '../lib/vm.mjs'
+import { prefix } from '../lib/prefix.mjs'
 import { allocate, compare, flows, guarded, history, prepare, queue, snapshot } from '../lib/scenarios.mjs'
 
 for (const f of flows) {
@@ -25,6 +26,17 @@ for (const f of flows) {
     assert.equal(trace.after30[1], 10n)
     assert.equal(trace.after75[1], 5n)
   })
+
+  for (const exactOutput of [false, true]) {
+    const method = exactOutput ? f.inverse : f.take
+    test(name(method + ' / equal limits and equal claims can debit different epochs'), async () => {
+      const { before, after } = await prefix(f, exactOutput)
+      assert.equal(before.C.b, before.D.b)
+      assert.equal(before.C.maxInput, before.D.maxInput)
+      assert.equal(before.C.maxOutput, before.D.maxOutput)
+      assert.deepEqual([after.C.b, after.D.b], [10n, 0n])
+    })
+  }
 
   test(name('claim and refill alone differ from an untouched position'), async () => {
     const { w, start, end } = await history('Aggregate', f, C)

@@ -40,6 +40,21 @@ After D claims, C still has 10 at B. Fulfill A. C's ordinary limit rises to 110.
 
 The [documented queue rule](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/docs/modules/ROOT/pages/erc7540.adoc#L343-L349) explains the result. A balance for one ID, the current limit on an ordinary call and the right to choose an ID are three different facts. [The separate selection proposal](https://github.com/ethereum/ERCs/pull/2456) addresses only the last one. The queue fixture does not implement that proposal.
 
+## The same limit can come from a different epoch
+
+[DefiAudit0x raised a question about access to B](https://github.com/OpenZeppelin/openzeppelin-contracts/issues/6447#issuecomment-8226238060) if A stays pending. The [follow-up experiment](lib/prefix.mjs) gives C an even earlier fulfilled epoch X. The queues now read X, A, B for C and just B for D. Both X and B pay one for one. A has 100 pending for C.
+
+| Controller | Claimable at B | Ordinary input limit | Ordinary output limit | Ordinary claim for 10 spends | Left at B |
+| --- | ---: | ---: | ---: | --- | ---: |
+| C | 10 | 10 | 10 | X | 10 |
+| D | 10 | 10 | 10 | B | 0 |
+
+Both calls succeed. The claimable amount at B **and both maxima** match before the calls. Those three values still cannot tell an integrator which epoch will pay. Reading the queues shows why.
+
+C now has A ahead of B. Advancing the manual epoch counter leaves C's limit at zero and a one-unit call reverts. Fulfilling A brings the limit to 110, which C then claims. The [deposit scan](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/contracts/token/ERC20/extensions/ERC7540EpochDeposit.sol#L160-L182) and [redemption scan](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/b7be722c5d5f006966283276e445f049a172973e/contracts/token/ERC20/extensions/ERC7540EpochRedeem.sol#L156-L178) stop at a pending epoch. The stopping rule is specific to this strategy.
+
+The four EthereumJS runs cover deposit, mint, redeem and withdraw, each from a fresh setup. The [traces](results/ethereumjs.json) record the actual numeric IDs and queues in each flow's `sameLimits` entries. The tests use the pinned upstream mock, with no claim-by-ID extension. This example concerns the source of an ordinary debit. It supplies no evidence of demand for an additional progress getter.
+
 ## Can the caller use the existing getters?
 
 **Yes, for a fixed pool of input.** If fulfillment only moves input from pending to claimable, the decrease in their sum measures claims. Another request can conceal a claim by restoring that sum. [Ten comparisons](test/balances.test.mjs) exercise a [reader with no stored counter](fixtures/BalanceReader.sol) in deposits and redemptions. The [derivation and limits](DESIGN.md#when-two-existing-reads-suffice) explain when this works.
