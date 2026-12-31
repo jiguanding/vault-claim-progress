@@ -6,6 +6,12 @@ In this [ERC-7540](https://eips.ethereum.org/EIPS/eip-7540) experiment, **two hi
 
 [Anvil blocks](results/anvil.json) · [EthereumJS traces](results/ethereumjs.json) · [Tests](test/) · [Costs and alternatives](DESIGN.md) · [CI](https://github.com/jiguanding/vault-claim-progress/actions/workflows/replay.yml)
 
+## Two jobs, 15 shares each
+
+One job settles half of a 30-share position. A second approved job can still settle the other half. A rule that stops after any claim will block that second payment even when the controller intended both. A separate timing choice matters when someone claims and replenishes the position between instruction and activation.
+
+[Compare four policies in 80 local runs](WINDOWS.md) · [Controller-selected start](fixtures/WindowJob.sol) · [Join the ERC-7540 discussion](https://ethereum-magicians.org/t/should-an-erc-7540-claim-job-stop-if-another-operator-has-already-claimed/31043)
+
 ## Should the second operator stop?
 
 A one-use job already handles a repeat submission by another relayer. It still pays after a *different* authorized claim and refill. If the controller wants to stop in that case, a [claim checkpoint](CHECKPOINT.md) gives the job one value to compare before settlement.
@@ -80,6 +86,8 @@ node report.mjs > /tmp/claim-progress-vm.json
 diff -u results/ethereumjs.json /tmp/claim-progress-vm.json
 node checkpoints.mjs > /tmp/claim-checkpoints.json
 diff -u results/checkpoints.json /tmp/claim-checkpoints.json
+node windows.mjs > /tmp/claim-windows.json
+diff -u results/windows.json /tmp/claim-windows.json
 ```
 
 For the sibling blocks, install Anvil 1.7.1 or point `ANVIL` at the binary. The driver starts a fresh loopback-only node with local development accounts and shuts it down. There is no RPC endpoint to configure.

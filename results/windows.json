@@ -1,0 +1,694 @@
+{
+  "deposit": {
+    "Serial": {
+      "split": {
+        "once": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "pay",
+          "output": 10
+        },
+        "deployment": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        }
+      },
+      "refill": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        }
+      },
+      "beforeApproval": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      },
+      "beforeDeployment": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      },
+      "fundOnly": {
+        "once": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "earlier": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "activation": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      }
+    },
+    "Inferred": {
+      "split": {
+        "once": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "pay",
+          "output": 10
+        },
+        "deployment": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        }
+      },
+      "refill": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        }
+      },
+      "beforeApproval": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      },
+      "beforeDeployment": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      },
+      "fundOnly": {
+        "once": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "earlier": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "activation": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      }
+    }
+  },
+  "redeem": {
+    "Serial": {
+      "split": {
+        "once": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "pay",
+          "output": 10
+        },
+        "deployment": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        }
+      },
+      "refill": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        }
+      },
+      "beforeApproval": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      },
+      "beforeDeployment": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      },
+      "fundOnly": {
+        "once": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "earlier": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "activation": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      }
+    },
+    "Inferred": {
+      "split": {
+        "once": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "pay",
+          "output": 10
+        },
+        "deployment": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 15,
+          "available": 15,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        }
+      },
+      "refill": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": true,
+          "action": "stop",
+          "output": null
+        }
+      },
+      "beforeApproval": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      },
+      "beforeDeployment": {
+        "once": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "earlier": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "stop",
+          "output": null
+        },
+        "activation": {
+          "units": 30,
+          "available": 30,
+          "changedSinceFirstRead": true,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      },
+      "fundOnly": {
+        "once": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "deployment": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "earlier": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        },
+        "activation": {
+          "units": 30,
+          "available": 60,
+          "changedSinceFirstRead": false,
+          "changedSinceActivation": false,
+          "action": "pay",
+          "output": 20
+        }
+      }
+    }
+  }
+}

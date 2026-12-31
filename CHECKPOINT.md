@@ -31,6 +31,14 @@ The proposed [ERC-165](https://eips.ethereum.org/EIPS/eip-165) identifier is `0x
 
 The interface confers no authority and changes no ordinary claim method. Callers still need to check the intended operation, receiver, amount limits, output terms and authorization. In particular, unchanged progress does not establish unchanged pricing or availability.
 
+## Observation interval
+
+A caller enforcing a condition of no intervening claims MUST bind the expected value and its scope to the instruction at the intended starting observation. It MUST NOT silently refresh the value during job deployment or execution. The controller may explicitly choose a later starting observation for a new instruction. An operator grant alone does not select an interval.
+
+The caller checks support and compares the value immediately before settlement in the same execution. A value of zero cannot stand for an uninitialized instruction. An application that intends two independent payments should avoid applying a shared stop condition by default. A second 15-unit job can otherwise stop while 15 units remain available.
+
+[Four consumer policies](WINDOWS.md) distinguish the first observation, deployment and explicit activation. These choices require no new vault methods.
+
 ## Rationale
 
 **Why both sides?** A claim for one output unit can cost zero *additional* input after the previous call rounded up. Conversely a positive input debit can round to zero output. A test based on either amount alone misses one of these cases.
@@ -68,5 +76,7 @@ A legitimate small claim can invalidate an outstanding job. A controller who wan
 Finite counters must be sized for the host's lifetime bounds. A wrapping or resettable counter breaks the equality guarantee. The bounded arithmetic in the example that derives a token from two totals is for the experiment only. A host must not introduce a new settlement limit simply to support this read.
 
 ## Open decision
+
+[Community discussion on Ethereum Magicians](https://ethereum-magicians.org/t/should-an-erc-7540-claim-job-stop-if-another-operator-has-already-claimed/31043)
 
 Which live integration would deliberately pause after an unrelated authorized payment? An example should identify the second spending route, the actual user instruction and why an existing gateway or receipt check cannot enforce it. A deployment that prefers to keep paying is equally useful evidence.
