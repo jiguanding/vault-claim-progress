@@ -6,6 +6,10 @@ In this [ERC-7540](https://eips.ethereum.org/EIPS/eip-7540) experiment, **two hi
 
 [Anvil blocks](results/anvil.json) · [EthereumJS traces](results/ethereumjs.json) · [Tests](test/) · [Costs and alternatives](DESIGN.md) · [CI](https://github.com/jiguanding/vault-claim-progress/actions/workflows/replay.yml)
 
+## Start with the wallet or router
+
+[12 routing tests](ROUTES.md) use the ordinary vault interface. Give two relayers one shared instruction and only the first succeeds. Schedule two separate instructions and both pay. A receipt also distinguishes which controller paid during a handoff. The experimental vault read below remains an open question for contracts that need to enforce an explicit condition across independent operators in the same execution.
+
 ## Two jobs, 15 shares each
 
 One job settles half of a 30-share position. A second approved job can still settle the other half. A rule that stops after any claim will block that second payment even when the controller intended both. A separate timing choice matters when someone claims and replenishes the position between instruction and activation.

@@ -2,6 +2,8 @@
 
 **Working paper for implementer review.** Guanding Ji (Oovix Inc.). No ERC number has been assigned. [Evidence and costs](EVIDENCE.md) · [Open question](https://github.com/jiguanding/vault-claim-progress/issues/1)
 
+**Scope after implementer feedback.** Use [caller-side scheduling and receipts](ROUTES.md) for shared instructions and off-chain handoffs. This optional read is under study only for explicit conditions on other authorized claims that a caller must check at execution. We are seeking a concrete integration that needs this behavior.
+
 ## Abstract
 
 A vault can expose one value that changes whenever a claim consumes input or pays output for a controller. A caller can save that value and compare it immediately before submitting an ordinary claim in the same execution. The comparison works even when a second request has restored the original claimable balance.
